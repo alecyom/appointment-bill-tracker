@@ -6,7 +6,7 @@ export class User {
     @Column({ unique: true }) email: string;
     @Column() passwordHash: string;
     @Column({ default: 'UTC' }) timezone: string;
-    @Column({ type: 'time', default: '22:00' }) quietHoursStart: string;
-    @Column({ type: 'time', default: '07:00' }) quietHoursEnd: string;
+    @Column({ type: 'time', default: '22:00:00' }) quietHoursStart: string;
+    @Column({ type: 'time', default: '07:00:00' }) quietHoursEnd: string;
     @Column({ type: 'jsonb', default: {} }) channelPrefs: Record<string, boolean>;
 }
