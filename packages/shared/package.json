@@ -15,8 +15,11 @@
         "typescript": "^5.9.3"
     },
     "description": "",
-    "keywords": [],
+    "keywords": [ ],
     "author": "",
     "license": "ISC",
-    "type": "commonjs"
+    "type": "commonjs",
+    "overrides": {
+        "typeorm": "0.3.31"
+    }
 }
