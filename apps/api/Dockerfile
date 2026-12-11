@@ -1,4 +1,4 @@
-FROM node:20-alpine AS build
+FROM node:20-slim AS build
 WORKDIR /repo
 COPY package.json package-lock.json ./
 COPY packages/shared/package.json packages/shared/
@@ -9,7 +9,7 @@ COPY packages/shared packages/shared
 COPY apps/api apps/api
 RUN npm run build -w @app/shared && npm run build -w apps/api
 
-FROM node:20-alpine AS runtime
+FROM node:20-slim AS runtime
 WORKDIR /repo
 ENV NODE_ENV=production
 COPY --from=build /repo/node_modules node_modules
